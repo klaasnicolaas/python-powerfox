@@ -11,7 +11,7 @@ from typing import Annotated, Any, Self
 
 from aiohttp import BasicAuth, ClientError, ClientResponseError, ClientSession
 from aiohttp.hdrs import METH_GET
-from mashumaro.codecs.orjson import ORJSONDecoder
+from mashumaro.codecs.json import JSONDecoder
 from mashumaro.exceptions import SuitableVariantNotFoundError
 from mashumaro.types import Discriminator
 from yarl import URL
@@ -28,8 +28,8 @@ from .models import Device, DeviceReport, Poweropti
 
 VERSION: str = metadata.version("powerfox")
 
-_DEVICES_DECODER = ORJSONDecoder(list[Device])
-_POWEROPTI_DECODER = ORJSONDecoder(
+_DEVICES_DECODER = JSONDecoder(list[Device])
+_POWEROPTI_DECODER = JSONDecoder(
     Annotated[Poweropti, Discriminator(include_subtypes=True)]
 )
 
