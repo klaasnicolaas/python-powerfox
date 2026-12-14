@@ -108,7 +108,7 @@ async def test_device_reuses_decoder(
             ),
         )
 
-    with patch("powerfox.powerfox.ORJSONDecoder") as decoder:
+    with patch("powerfox.powerfox.JSONDecoder") as decoder:
         await powerfox_client.device("power_device_id")
         await powerfox_client.device("power_device_id")
 

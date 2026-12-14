@@ -8,7 +8,7 @@ from enum import IntEnum
 from typing import Any, ClassVar
 
 from mashumaro import field_options
-from mashumaro.mixins.orjson import DataClassORJSONMixin
+from mashumaro.mixins.json import DataClassJSONMixin
 
 
 def _deserialize_timestamp(value: int | None) -> datetime | None:
@@ -46,7 +46,7 @@ class DeviceType(IntEnum):
 
 
 @dataclass
-class Device(DataClassORJSONMixin):
+class Device(DataClassJSONMixin):
     """Object representing a Device from Powerfox."""
 
     id: str = field(metadata=field_options(alias="DeviceId"))
@@ -63,7 +63,7 @@ class Device(DataClassORJSONMixin):
 
 
 @dataclass
-class Poweropti(DataClassORJSONMixin):
+class Poweropti(DataClassJSONMixin):
     """Object representing a Poweropti device."""
 
     outdated: bool = field(metadata=field_options(alias="Outdated"))
@@ -119,7 +119,7 @@ class WaterMeter(Poweropti):
 
 
 @dataclass
-class ReportValue(DataClassORJSONMixin):
+class ReportValue(DataClassJSONMixin):
     """Object representing a report value entry."""
 
     device_id: str = field(metadata=field_options(alias="DeviceId"))
@@ -177,7 +177,7 @@ class ReportValue(DataClassORJSONMixin):
 
 
 @dataclass
-class GasReport(DataClassORJSONMixin):
+class GasReport(DataClassJSONMixin):
     """Object representing a gas report."""
 
     total_delta: float = field(metadata=field_options(alias="TotalDelta"))
@@ -257,7 +257,7 @@ class GasReport(DataClassORJSONMixin):
 
 
 @dataclass
-class EnergyReport(DataClassORJSONMixin):
+class EnergyReport(DataClassJSONMixin):
     """Object representing an energy report section."""
 
     start_time: datetime | None = field(
@@ -301,7 +301,7 @@ class EnergyReport(DataClassORJSONMixin):
 
 
 @dataclass
-class DeviceReport(DataClassORJSONMixin):
+class DeviceReport(DataClassJSONMixin):
     """Object representing a report response."""
 
     gas: GasReport | None = field(
@@ -319,7 +319,7 @@ class DeviceReport(DataClassORJSONMixin):
 
 
 @dataclass
-class LocalResponse(DataClassORJSONMixin):
+class LocalResponse(DataClassJSONMixin):
     """Object representing the local interface response.
 
     Maps OBIS codes from the local poweropti API to flat fields.
