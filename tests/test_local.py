@@ -4,7 +4,8 @@ import asyncio
 from unittest.mock import patch
 
 import pytest
-from aiohttp import ClientError, ClientResponse, ClientSession
+from aiohttp import ClientError, ClientSession
+from aiohttp.web import BaseRequest
 from aresponses import Response, ResponsesMockServer
 from syrupy.assertion import SnapshotAssertion
 
@@ -121,7 +122,7 @@ async def test_authentication_error(
 async def test_timeout(aresponses: ResponsesMockServer) -> None:
     """Test request timeout from the local poweropti."""
 
-    async def response_handler(_: ClientResponse) -> Response:
+    async def response_handler(_: BaseRequest) -> Response:
         await asyncio.sleep(0.2)
         return aresponses.Response(
             body="Goodmorning!",
